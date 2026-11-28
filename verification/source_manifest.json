@@ -1,0 +1,379 @@
+{
+  "StrategyTree": {
+    "source": "StrategyTree.lean",
+    "sha256": "e6b3a6cc04b2e560c16be20fed06927f89980a3d2d32a5416db2b49a4b4e3051",
+    "imports": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.List.Basic",
+      "Mathlib.Combinatorics.SimpleGraph.Basic",
+      "Mathlib.Data.Fintype.Pi",
+      "Mathlib.Data.Fintype.Option",
+      "Mathlib.Data.Finset.Max"
+    ]
+  },
+  "PoolNumerics": {
+    "source": "PoolNumerics.lean",
+    "sha256": "06039d7d0368cf5d134031202fbc699bd19a5d108adb1c37aecf34582fb39e36",
+    "imports": [
+      "Mathlib.Data.Nat.Choose.Bounds",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Tactic.Linarith"
+    ]
+  },
+  "PoolColorCounts": {
+    "source": "PoolColorCounts.lean",
+    "sha256": "df079ff96f6740f1b78304d3c331ae83fe9a5252ae8dbd0054998e9739fdc82b",
+    "imports": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Tactic.Ring"
+    ]
+  },
+  "PoolSize": {
+    "source": "PoolSize.lean",
+    "sha256": "b0be1e59d1d950d34b62b111680b7c169802b4b28295f2269cb177611272cc2e",
+    "imports": [
+      "PoolNumerics",
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+    ]
+  },
+  "CoveringFamily": {
+    "source": "CoveringFamily.lean",
+    "sha256": "9d686766b45ce763be827972f4797f8a815b3fc40c738dbfe1950def0f380082",
+    "imports": [
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.GroupTheory.Perm.Fin",
+      "Mathlib.Tactic.Linarith",
+      "PoolNumerics"
+    ]
+  },
+  "PoolGraph": {
+    "source": "PoolGraph.lean",
+    "sha256": "f8f3f2a70d249e2b97bcd51008658c438ad7c452570aff76387f19b8d1dcde69",
+    "imports": [
+      "StrategyTree",
+      "PoolColorCounts",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex"
+    ]
+  },
+  "OrderedPoolGraph": {
+    "source": "OrderedPoolGraph.lean",
+    "sha256": "04eabeba3a6da8cb1e592a71adbaaead430ea8c1caa572faad9378e42e32a537",
+    "imports": [
+      "PoolGraph",
+      "Mathlib.Tactic.Linarith"
+    ]
+  },
+  "PoolInstantiation": {
+    "source": "PoolInstantiation.lean",
+    "sha256": "2c0d6c38b39b30b26ef7c6190bd8127d5be3b0ed2a7592242e90f1db5982deaa",
+    "imports": [
+      "CoveringFamily",
+      "PoolGraph",
+      "PoolSize"
+    ]
+  },
+  "Main": {
+    "source": "Main.lean",
+    "sha256": "729e85cefbd9edef5488d63c38e5b851669553f61b0052aa09f61e26a1c6f001",
+    "imports": [
+      "PoolInstantiation",
+      "OrderedPoolGraph"
+    ]
+  },
+  "CountingBounds": {
+    "source": "CountingBounds.lean",
+    "sha256": "370776a0ea8169f7e77e768b5e1be73c1550c46acbb5d52bbd381542bac16a48",
+    "imports": [
+      "Mathlib.Data.Finset.Card"
+    ]
+  },
+  "GraphClassClosure": {
+    "source": "GraphClassClosure.lean",
+    "sha256": "22c4af777c5e574396c3738695fe71f5698749320112521eed55c6d2ffcc24b6",
+    "imports": [
+      "Mathlib.Data.Finset.Card"
+    ]
+  },
+  "FiniteCounterexamples": {
+    "source": "FiniteCounterexamples.lean",
+    "sha256": "a19a40ace8a6ad5d4df00fe52d892fb9bf3dcb2203ba287327d4b996afbfdee4",
+    "imports": [
+      "StrategyTree"
+    ]
+  },
+  "AdditionalFiniteCounterexamples": {
+    "source": "AdditionalFiniteCounterexamples.lean",
+    "sha256": "5884efc81135426058ef06de07df66690ad47442cef1bab40332dfc5d9ac1272",
+    "imports": [
+      "StrategyTree"
+    ]
+  },
+  "BalancedBase": {
+    "source": "BalancedBase.lean",
+    "sha256": "7bb665d8eb920e89ac55bb9bb865d2642a4e01fe467ea7eea51585d49f095af5",
+    "imports": [
+      "BalancedGadgetCore"
+    ]
+  },
+  "BalancedFamily": {
+    "source": "BalancedFamily.lean",
+    "sha256": "7c01b7de1c72739e4b343339f1e6ee310d66e9d9487cdb1d1200009de5c31688",
+    "imports": [
+      "BalancedIteration",
+      "BalancedParameters"
+    ]
+  },
+  "BalancedGadget": {
+    "source": "BalancedGadget.lean",
+    "sha256": "e053d0819d01d2b5dd60603ce6b2e84c3e394a6e7c0802a0ff6bf08c5052b6f9",
+    "imports": [
+      "BalancedGadgetCore",
+      "BlockOrdering",
+      "BlockClique"
+    ]
+  },
+  "BalancedGadgetCore": {
+    "source": "BalancedGadgetCore.lean",
+    "sha256": "ea4ed74b4347230886eb4fad7bcb3e4e3957e06d3c6b82b552dc52f30e3b8472",
+    "imports": [
+      "BlockAttachment",
+      "FinitePoolCover",
+      "GeneralPoolCounts"
+    ]
+  },
+  "BalancedIteration": {
+    "source": "BalancedIteration.lean",
+    "sha256": "16fabe3815a5305eaeef750f2ea857b1d4cf9697df61157447b79bce76479c34",
+    "imports": [
+      "BalancedGadget",
+      "BalancedBase"
+    ]
+  },
+  "BalancedParameters": {
+    "source": "BalancedParameters.lean",
+    "sha256": "808df35169c9a0ce472cd0d011052bdeab0b380efbb7a396ece05fc201d553a6",
+    "imports": [
+      "Mathlib.Data.Nat.Choose.Basic",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Tactic.Linarith"
+    ]
+  },
+  "BalancedSize": {
+    "source": "BalancedSize.lean",
+    "sha256": "2811fdc8a7489e5748ec6cc19a4515c13c2946efaeb99a548988c16659f1e263",
+    "imports": [
+      "BalancedFamily",
+      "PoolSize"
+    ]
+  },
+  "BlockAttachment": {
+    "source": "BlockAttachment.lean",
+    "sha256": "a1e0f2157bcee2ef1ee85afb040037f405b8a674a60bf2be8f0dc394e416c4df",
+    "imports": [
+      "OrderedPoolGraph"
+    ]
+  },
+  "BlockClique": {
+    "source": "BlockClique.lean",
+    "sha256": "0a6d8c8d36f2c9030b8334e63fe7f0a0514ef84590aa454c4cfe2cf756a1b0c6",
+    "imports": [
+      "BlockAttachment",
+      "Mathlib.Combinatorics.SimpleGraph.Clique"
+    ]
+  },
+  "BlockOrdering": {
+    "source": "BlockOrdering.lean",
+    "sha256": "32c606d425efbd6951d3c6219547e44fa6db5e9f59f9719a5d685e75a52fce32",
+    "imports": [
+      "BlockAttachment"
+    ]
+  },
+  "CriticalBase": {
+    "source": "CriticalBase.lean",
+    "sha256": "04685efc5ae4c6769639516a94bcf68a2e98d6eda971cb4f780feb146bb99546",
+    "imports": [
+      "Main",
+      "TerminalGadget",
+      "OrderedGreedy",
+      "BalancedBase"
+    ]
+  },
+  "FiniteConditionalCover": {
+    "source": "FiniteConditionalCover.lean",
+    "sha256": "bcce74681b59dff035884525742c560e84ef36c9319cdbd0d732f989fa8503aa",
+    "imports": [
+      "FinitePoolCover",
+      "RainbowCover"
+    ]
+  },
+  "FinitePoolCover": {
+    "source": "FinitePoolCover.lean",
+    "sha256": "5f09ed79e80385d4e6de5c483284acc44a50d354734d04621e27d31d1c0e8f8a",
+    "imports": [
+      "GeneralCover"
+    ]
+  },
+  "GeneralCover": {
+    "source": "GeneralCover.lean",
+    "sha256": "f6612b3485d913a9f2ca82330ca4c41fb856c8c878a123bf8bf6e5a5998fcb8f",
+    "imports": [
+      "CoveringFamily"
+    ]
+  },
+  "GeneralMain": {
+    "source": "GeneralMain.lean",
+    "sha256": "7ae577c4c09ce5f9f3efcc610fcea8be0a5ef8e36c130dd98ad051c7bc292b3a",
+    "imports": [
+      "CriticalBase",
+      "BalancedSize",
+      "TopIteration",
+      "MainNumerics"
+    ]
+  },
+  "GeneralPoolCounts": {
+    "source": "GeneralPoolCounts.lean",
+    "sha256": "561e5de659790dc8c1cacc07c1bac3e35596013b662e21f3baa03b666329aacb",
+    "imports": [
+      "PoolColorCounts"
+    ]
+  },
+  "IndependentGeneralAudit": {
+    "source": "IndependentGeneralAudit.lean",
+    "sha256": "7476a7766c59588758cb64239fc18ab300ca03859bd23a97c03be5fa7f133ad0",
+    "imports": [
+      "GeneralMain"
+    ]
+  },
+  "IndependentSemanticAudit": {
+    "source": "IndependentSemanticAudit.lean",
+    "sha256": "fe0bbe46100bf83767704c32f408cf9e86996b0bb3b646f3a48e7e0075d2cf3f",
+    "imports": [
+      "GeneralCover",
+      "MonteCarloGraph"
+    ]
+  },
+  "LayeredPoolGraph": {
+    "source": "LayeredPoolGraph.lean",
+    "sha256": "ffd5d1411a7787f5b63f04b8b6d30a8b12479443ff31e1d7a66fff3278e6386e",
+    "imports": [
+      "OrderedPoolGraph"
+    ]
+  },
+  "MainNumerics": {
+    "source": "MainNumerics.lean",
+    "sha256": "9c581058ec7e98c393bf03d67d5c611347028412ecdb7caa67caa55bf04b23de",
+    "imports": [
+      "PoolNumerics",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+    ]
+  },
+  "MonteCarloCounts": {
+    "source": "MonteCarloCounts.lean",
+    "sha256": "032f9d6298e70007115e4f7cee9b09e267220cf4ea75218b3afdb86fc30f35f7",
+    "imports": [
+      "CoveringFamily"
+    ]
+  },
+  "MonteCarloGraph": {
+    "source": "MonteCarloGraph.lean",
+    "sha256": "a2d60dfb80d58c4acac31605a6bf33fa891a662d150f15f8ec81295905b604d0",
+    "imports": [
+      "MonteCarloSchedule",
+      "LayeredPoolGraph"
+    ]
+  },
+  "MonteCarloMain": {
+    "source": "MonteCarloMain.lean",
+    "sha256": "82f0901d9a43d57f3fe7a51650f5813b4c9f27d75c7a0c101243721cf9787fae",
+    "imports": [
+      "MonteCarloGraph",
+      "OrderedPoolGraph",
+      "PoolSize"
+    ]
+  },
+  "MonteCarloProduct": {
+    "source": "MonteCarloProduct.lean",
+    "sha256": "d4cbb63bf12b637d944d3560ce72d58604d4d13879c819d015f4c18f87ffea52",
+    "imports": [
+      "CoveringFamily"
+    ]
+  },
+  "MonteCarloSchedule": {
+    "source": "MonteCarloSchedule.lean",
+    "sha256": "11da36f1b3085e3d06fbe95bc24a1a89b5b4f036bbe372c2614f6fde6b15a350",
+    "imports": [
+      "MonteCarloCounts",
+      "MonteCarloProduct"
+    ]
+  },
+  "OrderedGreedy": {
+    "source": "OrderedGreedy.lean",
+    "sha256": "08ad66a25efaca9adaa0c3ef20d58d74dc941bfb732def53d60d25a36ce1bb56",
+    "imports": [
+      "BlockAttachment"
+    ]
+  },
+  "RainbowCover": {
+    "source": "RainbowCover.lean",
+    "sha256": "712a3cc1d2673b3815c58b2b2a050c37fa4a220dedaee9cbc02f296eccab26d8",
+    "imports": [
+      "GeneralCover"
+    ]
+  },
+  "TerminalGadget": {
+    "source": "TerminalGadget.lean",
+    "sha256": "d3e32e0f4f0913b314f6266723baaa095de6612ac8d280e7bff96950d10b6002",
+    "imports": [
+      "BalancedGadgetCore"
+    ]
+  },
+  "TerminalPalette": {
+    "source": "TerminalPalette.lean",
+    "sha256": "46e100190b3a96ab4dbd558f21897c525f01ad678dea3c3d686e2eb9731df1a8",
+    "imports": [
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
+      "Mathlib.Data.Fintype.Card"
+    ]
+  },
+  "TopBoundedPicks": {
+    "source": "TopBoundedPicks.lean",
+    "sha256": "bf015e2dc4b9542fd63a7a2599887ec3f8887ebb800f2f3089c1aa57efd4e8c6",
+    "imports": [
+      "TopGadgetCore"
+    ]
+  },
+  "TopGadgetCore": {
+    "source": "TopGadgetCore.lean",
+    "sha256": "254049f799135ada8e80c57be160d89109da9b45ca55521ae8f39edc2c78dfb6",
+    "imports": [
+      "BalancedGadgetCore",
+      "TerminalPalette",
+      "FiniteConditionalCover"
+    ]
+  },
+  "TopGadgetExpansion": {
+    "source": "TopGadgetExpansion.lean",
+    "sha256": "dc8a6e8bf66836e852d7541e94d4c068a49f3156013107f980c715c7e2a280a1",
+    "imports": [
+      "TopGadgetCore",
+      "BlockOrdering",
+      "BlockClique"
+    ]
+  },
+  "TopIteration": {
+    "source": "TopIteration.lean",
+    "sha256": "355b6621f8af81ee334de9f6a0f47b04b6bdd642df0a30a360739bc0521c123c",
+    "imports": [
+      "TopGadgetExpansion",
+      "TopBoundedPicks",
+      "OrderedGreedy"
+    ]
+  }
+}

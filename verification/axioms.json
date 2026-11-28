@@ -1,0 +1,17 @@
+{
+  "PoolResearch.small_triangle_free_degenerate_graph": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "GeneralResearch.all_clique_parameters": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "GeneralResearch.unpacked_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
